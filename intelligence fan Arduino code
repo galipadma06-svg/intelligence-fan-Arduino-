@@ -1,0 +1,44 @@
+
+// Intelligent Fan Using Arduino UNO and LM35
+
+const int sensorPin = A0;
+const int fanPin = 7;
+
+float temperature;
+float threshold = 30.0;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(fanPin, OUTPUT);
+  digitalWrite(fanPin, LOW);
+}
+
+void loop() {
+
+  // Read LM35 sensor value
+  int sensorValue = analogRead(sensorPin);
+
+  // Convert analog value into voltage
+  float voltage = sensorValue * (5.0 / 1023.0);
+
+  // Convert voltage into temperature
+  temperature = voltage * 100.0;
+
+  // Display temperature
+  Serial.print("Room Temperature: ");
+  Serial.print(temperature);
+  Serial.println(" C");
+
+  // Automatic fan control
+  if (temperature >= threshold) {
+    digitalWrite(fanPin, HIGH);
+    Serial.println("Fan Status: ON");
+  }
+  else {
+    digitalWrite(fanPin, LOW);
+    Serial.println("Fan Status: OFF");
+  }
+
+  delay(2000);
+}
